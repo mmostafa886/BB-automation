@@ -1,7 +1,5 @@
 {
   "minimumLengthMessage": {
-    "jira": "BZNS-3854",
-    "title": "Automation - Reality Check - Step1: Verify Minimum Length Validation Message Appears When Business Idea Contains Fewer Than 20 Characters",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "Coffee shop",
@@ -10,8 +8,6 @@
     "failedMessage": "The minimum-length validation did not behave as expected for a too-short idea"
   },
   "maximumLengthMessage": {
-    "jira": "BZNS-3855",
-    "title": "Automation - Reality Check - Step1: Verify Maximum Length Validation Message Appears When Business Idea Exceeds 300 Characters",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A premium Egyptian specialty coffee roastery that sources single-origin arabica beans directly from smallholder farms, roasts them in small batches in Cairo, and sells them through an online subscription service as well as a flagship retail store with an in-house tasting bar and barista training academy for enthusiasts. A premium Egyptian specialty coffee roastery that sources single-origin arabica beans directly from smallholder farms, roasts them in small batches in Cairo, and sells them through an online subscription service as well as a flagship retail store with an in-house tasting bar and barista training academy for enthusiasts.",
@@ -20,8 +16,6 @@
     "failedMessage": "The maximum-length validation did not behave as expected for a too-long idea"
   },
   "viabilityScore8": {
-    "jira": "BZNS-3856",
-    "title": "Automation - Reality Check - Step1: Verify Live Preview Viability Ring Updates Based on the Idea Specificity Score 8,6,4",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "I will sell handmade organic skincare products through an online store for women in Cairo.",
@@ -29,8 +23,6 @@
     "failedMessage": "The Live Financial Preview did not score this business idea as 8"
   },
   "viabilityScore6": {
-    "jira": "BZNS-3856",
-    "title": "Automation - Reality Check - Step1: Verify Live Preview Viability Ring Updates Based on the Idea Specificity Score 8,6,4",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "AI tutoring app for students in Cairo.",
@@ -38,8 +30,6 @@
     "failedMessage": "The Live Financial Preview did not score this business idea as 6"
   },
   "viabilityScore4": {
-    "jira": "BZNS-3856",
-    "title": "Automation - Reality Check - Step1: Verify Live Preview Viability Ring Updates Based on the Idea Specificity Score 8,6,4",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "We sell handmade soap through our online store.",
@@ -47,8 +37,6 @@
     "failedMessage": "The Live Financial Preview did not score this business idea as 4"
   },
   "viabilityScore2": {
-    "jira": "BZNS-3857",
-    "title": "Automation - Reality Check - Step1: Verify Live Preview Viability Ring Updates Based on the Idea Specificity Score 2,0",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "I want to open a coffee shop.",
@@ -56,8 +44,6 @@
     "failedMessage": "The Live Financial Preview did not score this business idea as 2"
   },
   "viabilityScore0": {
-    "jira": "BZNS-3857",
-    "title": "Automation - Reality Check - Step1: Verify Live Preview Viability Ring Updates Based on the Idea Specificity Score 2,0",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "Lorem ipsum dolor sit amet cons.",
@@ -65,8 +51,6 @@
     "failedMessage": "The Live Financial Preview did not score this business idea as 0"
   },
   "notEnoughInformationHint": {
-    "jira": "BZNS-3858",
-    "title": "Automation - Reality Check - Step1: Verify Live Preview Displays \"Not Enough Information Yet\" for a Valid Idea Between 20 and 300 Characters",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -74,8 +58,6 @@
     "failedMessage": "The Live Financial Preview did not show \"Not enough information yet\" for a valid idea"
   },
   "industryLensReflectsCategory": {
-    "jira": "BZNS-3859",
-    "title": "Automation - Reality Check - Step1: Verify Selected Business Category Is Reflected in the Live Preview Industry Lens",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -87,8 +69,6 @@
     "failedMessage": "The Industry Lens did not reflect the selected business category"
   },
   "countryDropdownOptions": {
-    "jira": "BZNS-3860",
-    "title": "Automation - Reality Check - Step1: Verify Country Dropdown Displays All 42 Countries, \"Other\" as the Last Option, and \"Select Country\" as the Default Placeholder",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -98,8 +78,6 @@
     "failedMessage": "The country drop-down did not list 42 countries with \"Other\" last and \"Select Country\" as its placeholder"
   },
   "completeStepOne": {
-    "jira": "BZNS-3861",
-    "title": "Automation - Reality Check - Step 1: Verify the Continue Button Is Enabled When Idea, Business Category, Country, and Founder Situation Are Validly Selected, and Disabled When Any Required Field Is Not Selected",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A premium Egyptian coffee roastery selling single-origin beans online and through a flagship store in Cairo",
@@ -111,8 +89,6 @@
     "failedMessage": "Step 1 of the Reality Check did not accept a valid idea"
   },
   "continueEnabledWhenAllSelected": {
-    "jira": "BZNS-3861",
-    "title": "Automation - Reality Check - Step 1: Verify the Continue Button Is Enabled When Idea, Business Category, Country, and Founder Situation Are Validly Selected, and Disabled When Any Required Field Is Not Selected",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -122,8 +98,6 @@
     "failedMessage": "Continue was not enabled after the idea, category, country and founder situation were all selected"
   },
   "continueDisabledWithoutCategory": {
-    "jira": "BZNS-3861",
-    "title": "Automation - Reality Check - Step 1: Verify the Continue Button Is Enabled When Idea, Business Category, Country, and Founder Situation Are Validly Selected, and Disabled When Any Required Field Is Not Selected",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -132,8 +106,6 @@
     "failedMessage": "Continue was enabled even though no business category was selected"
   },
   "continueDisabledWithoutCountry": {
-    "jira": "BZNS-3861",
-    "title": "Automation - Reality Check - Step 1: Verify the Continue Button Is Enabled When Idea, Business Category, Country, and Founder Situation Are Validly Selected, and Disabled When Any Required Field Is Not Selected",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -142,8 +114,6 @@
     "failedMessage": "Continue was enabled even though no country was selected"
   },
   "continueDisabledWithoutStage": {
-    "jira": "BZNS-3861",
-    "title": "Automation - Reality Check - Step 1: Verify the Continue Button Is Enabled When Idea, Business Category, Country, and Founder Situation Are Validly Selected, and Disabled When Any Required Field Is Not Selected",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
@@ -152,8 +122,6 @@
     "failedMessage": "Continue was enabled even though no founder situation was selected"
   },
   "monthlyRevenueRecalculates": {
-    "jira": "BZNS-3956",
-    "title": "Verify step 2 monthly revenue = customers x price and recalculates immediately",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -195,8 +163,6 @@
     "ExpectedPrice": []
   },
   "decimalPriceRevenue": {
-    "jira": "BZNS-3850",
-    "title": "Verify monthly revenue calculations support decimal prices correctly",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -229,8 +195,6 @@
     "ExpectedPrice": []
   },
   "priceFieldValidation": {
-    "jira": "BZNS-3846",
-    "title": "Verify the price field is required and rejects negative values, letters, and unsupported characters",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -264,8 +228,6 @@
     "expectedRevenueDisplay": []
   },
   "continueButtonGate": {
-    "jira": "BZNS-3847",
-    "title": "Step 2 Continue button: disabled per missing input, enabled when all valid",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -288,8 +250,6 @@
     "expectedRevenueDisplay": []
   },
   "customerTypeRequired": {
-    "jira": "BZNS-3952",
-    "title": "Verify customer-type selection is required",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -312,8 +272,6 @@
     "expectedRevenueDisplay": []
   },
   "currencySelection": {
-    "jira": "BZNS-3951",
-    "title": "Verify the user can select a currency and the selected value is displayed in the field and as price prefix",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -337,8 +295,6 @@
     "expectedRevenueDisplay": []
   },
   "customerCountValidation": {
-    "jira": "BZNS-3953",
-    "title": "Verify the customer-count field is required and accepts only positive integers",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -369,8 +325,6 @@
     "expectedRevenueDisplay": []
   },
   "otherCategoryGlobalBenchmark": {
-    "jira": "BZNS-3848",
-    "title": "Verify selecting Other routes benchmark comparisons using global benchmark",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -394,8 +348,6 @@
     ]
   },
   "priceDisabledBeforeCurrency": {
-    "jira": "BZNS-3954",
-    "title": "Verify the price field is disabled before currency selection and enabled after selection",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -412,8 +364,6 @@
     "expectedRevenueDisplay": []
   },
   "customerCountRealismScoring": {
-    "jira": "BZNS-3852",
-    "title": "Verify customer-count realism scoring for all benchmark scoring ranges",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -445,8 +395,6 @@
     ]
   },
   "placeholderInputsWarning": {
-    "jira": "BZNS-3849",
-    "title": "Verify customer count 0 or 1, or price 0, triggers the \"Some inputs look like placeholders\" warning",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -473,8 +421,6 @@
     "expectedRevenueDisplay": []
   },
   "volumeAboveTypicalRange": {
-    "jira": "BZNS-3961",
-    "title": "Verify customer count above 5× the benchmark ceiling triggers \"Volume above typical range\" with the entered count and category",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -500,8 +446,6 @@
     "benchmarkCeiling": "250"
   },
   "b2bCustomerCountThresholds": {
-    "jira": "BZNS-3962",
-    "title": "Verify B2B customer-count thresholds trigger the aggressive-target and high-dependency warnings with the correct dynamic count",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -525,8 +469,6 @@
     ]
   },
   "conservativeCustomerProjection": {
-    "jira": "BZNS-3963",
-    "title": "Verify customer count below the benchmark floor triggers \"Conservative customer projection\" with the selected category",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -545,8 +487,6 @@
     "expectedRevenueDisplay": []
   },
   "clearRevenueAssumption": {
-    "jira": "BZNS-3964",
-    "title": "Verify \"Clear revenue assumption\" appears when no warnings apply and displays the calculated revenue and currency",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
@@ -572,8 +512,6 @@
     ]
   },
   "highestPriorityWarning": {
-    "jira": "BZNS-3967",
-    "title": "Verify that when multiple non-placeholder warnings match simultaneously, only the highest-priority warning is displayed",
     "mail": "automation-youstena@drmail.in",
     "password": "12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
