@@ -20,8 +20,7 @@ test.describe('CreateCompany - Paid flow', () => {
         const companyName = `${input.companyNamePrefix} ${Date.now()}`;
 
         // ── Sign in ──────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 
         // ── Steps 1–4: valid data ────────────────────────────────────────────

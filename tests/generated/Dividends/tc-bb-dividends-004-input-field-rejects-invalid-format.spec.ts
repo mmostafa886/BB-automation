@@ -10,8 +10,7 @@ const input = dividendsInputs[3];
 test.describe('Dividends', () => {
     test(`${input.test} @dividends @automation @negative`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // ── Sign in ──────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 
         // ── Pick the company and forecast, then open the Financial Plan ──────

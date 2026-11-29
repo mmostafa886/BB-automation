@@ -8,8 +8,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
 test(`Step 2 - TC 009: Verify the price field is disabled before currency selection and enabled after selection @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.priceDisabledBeforeCurrency.mail,
+        await pomSelfHealing.loginPage.signInAs(realityCheckInputs.priceDisabledBeforeCurrency.mail,
                 realityCheckInputs.priceDisabledBeforeCurrency.password);
         await pomSelfHealing.homePage.assertPageLoaded();
         // Navigate to Reality Check Page

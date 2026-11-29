@@ -91,8 +91,7 @@ test.describe('Personnel - Add / edit / duplicate / delete a personnel entry', (
         async ({ selfHealingFixture: { pomSelfHealing } }) => {
             const personnel = pomSelfHealing.personnelPage;
 
-            await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
+            await pomSelfHealing.loginPage.signInAs(
                 personnelInputs[0].mail,
                 personnelInputs[0].password,
             );

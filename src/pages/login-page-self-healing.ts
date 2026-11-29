@@ -72,6 +72,17 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
             await this.actions.click(await this.signInSubmitButton.get(), 'Click Sign in submit button');
         });
     }
+
+    /**
+     * Open the auth page and sign in with the given account. Used as setup by non-Login specs;
+     * the caller still asserts the landing page (e.g. homePage.waitForDashboardLoaded()).
+     */
+    async signInAs(email: string, password: string): Promise<void> {
+        await test.step(`Sign in as ${email}`, async () => {
+            await this.navigateToLogin();
+            await this.fillAndSubmitSignInForm(email, password);
+        });
+    }
     
 
     /** Click "Forgot password?" in the already-open sign-in modal */

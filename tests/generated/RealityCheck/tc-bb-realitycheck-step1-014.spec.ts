@@ -10,8 +10,7 @@ const input = realityCheckInputs.continueDisabledWithoutCountry;
 test(`Step 1 - TC 014: Verify Continue stays disabled when the country is not selected @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+    await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 
     await realityCheck.navigateToRealityCheck();

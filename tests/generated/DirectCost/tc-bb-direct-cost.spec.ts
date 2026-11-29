@@ -42,8 +42,7 @@ test.describe('DirectCost - Add / edit / duplicate / delete a direct cost', () =
         async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
             const directCost = pomSelfHealing.directCostPage;
 
-            await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
+            await pomSelfHealing.loginPage.signInAs(
                 directCostInputs[0].mail,
                 directCostInputs[0].password,
             );

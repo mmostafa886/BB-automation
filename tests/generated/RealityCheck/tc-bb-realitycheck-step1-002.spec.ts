@@ -10,8 +10,7 @@ const input = realityCheckInputs.maximumLengthMessage;
 test(`Step 1 - TC 002: Verify the maximum-length message appears for an idea over 300 characters @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+    await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 
     await realityCheck.navigateToRealityCheck();

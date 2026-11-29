@@ -8,8 +8,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
 test(`Step 2 - TC 004: Continue button disabled per missing, enabled when all valid @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.continueButtonGate.mail,
+        await pomSelfHealing.loginPage.signInAs(realityCheckInputs.continueButtonGate.mail,
                 realityCheckInputs.continueButtonGate.password);
         await pomSelfHealing.homePage.assertPageLoaded();
         // Navigate to Reality Check Page

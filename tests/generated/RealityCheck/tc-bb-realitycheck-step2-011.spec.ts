@@ -8,8 +8,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
 test(`Step 2 - TC 011: Verify customer count 0 or 1, or price 0, triggers the Some inputs look like placeholders warning @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.placeholderInputsWarning.mail,
+    await pomSelfHealing.loginPage.signInAs(realityCheckInputs.placeholderInputsWarning.mail,
             realityCheckInputs.placeholderInputsWarning.password);
     await pomSelfHealing.homePage.assertPageLoaded();
     // Navigate to Reality Check Page
