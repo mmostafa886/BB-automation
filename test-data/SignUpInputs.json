@@ -152,7 +152,7 @@
   },
   {
     "test":"Verify user can signUp with a leading space in the email",
-    "email":"  leadingspace@space.in",
+    "email":"  leadingspace@spdrace.com",
     "password":"Test1234!",
     "flag":"space",
     "firstName":"test",
@@ -160,7 +160,7 @@
   },
   {
     "test":"Verify user can signUp with a trailing space in the email",
-    "email":"trailingspace@space.in  ",
+    "email":"trailingspace@space.com   ",
     "password":"Test1234!",
     "flag":"space",
     "firstName":"test",

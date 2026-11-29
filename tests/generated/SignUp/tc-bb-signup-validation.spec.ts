@@ -46,10 +46,10 @@ for (const d of inputs) {
 
         await pomSelfHealing.signUpPage.checkExistanceOfSocialMediaButtons();
         await pomSelfHealing.signUpPage.openSignupForm();
-        await pomSelfHealing.signUpPage.fillEmail(d.flag, d.email);
-        await pomSelfHealing.signUpPage.fillPassword(d.password);
         await pomSelfHealing.signUpPage.fillFirstName(d.firstName);
         await pomSelfHealing.signUpPage.fillLastName(d.lastName);
+        await pomSelfHealing.signUpPage.fillEmail(d.flag, d.email);
+        await pomSelfHealing.signUpPage.fillPassword(d.password);
         await pomSelfHealing.signUpPage.Assertion(d.flag)
     });
 

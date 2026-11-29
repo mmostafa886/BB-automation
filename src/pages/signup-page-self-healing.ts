@@ -134,6 +134,10 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
         await test.step(`Fill email (flag: ${flag})`, async () => {
             if (flag === 'valid' || flag=='invalidpassword') {
                 await this.actions.fill(await this.email.get(), `${RandomNumberGenerator.unique()}${email}`, 'Fill unique valid email');
+            } else if (flag === 'space') {
+                // Insert the unique id after any leading spaces so the whitespace under test survives.
+                const uniqueEmail = email.replace(/^(\s*)/, `$1${RandomNumberGenerator.unique()}`);
+                await this.actions.fill(await this.email.get(), uniqueEmail, 'Fill unique email with surrounding spaces');
             } else {
                 await this.actions.fill(await this.email.get(), email, 'Fill email');
             }
@@ -268,6 +272,10 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
             case 'oldmail':
                 await this.oldEmailAssertion();
                 break;
+            case 'space':
+                await this.clickSignUpBtn();
+                await this.validSignupAssertion();
+                break;
             case 'invalidpassword':
                 await this.invalidPassword();
                 await this.fillPassword('Test1234!');
@@ -275,9 +283,7 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
                 await this.validSignupAssertion()
                 break;
 
-            case 'space':
-            await this.clickSignUpBtn();
-            await this.validSignupAssertion();
+
 
         }
     }
