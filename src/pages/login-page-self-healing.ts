@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
 import { SelfHealingPageBase } from './self-healing-page-base';
 import { SelfHealingLocator, type AIHealingProvider } from '../utils/self-healing-locator';
 import { loginLocators } from '../locators/login-page-locators';
@@ -19,14 +19,13 @@ import { AdvancedAssertionsHelper } from '../utils/advanced-assertions-helper';
  *   Phase 3 → AI healing via Playwright MCP (opt-in, requires aiProvider)
  */
 export class LoginPageSelfHealing extends SelfHealingPageBase {
-    readonly signInTriggerButton:  SelfHealingLocator;
     readonly emailInput:           SelfHealingLocator;
     readonly passwordInput:        SelfHealingLocator;
     readonly signInSubmitButton:   SelfHealingLocator;
     readonly signInModal:          SelfHealingLocator;
     readonly errorToast:           SelfHealingLocator;
     readonly invalidFormatMsg:     SelfHealingLocator;
-    readonly unverifiedEmailToast: SelfHealingLocator;
+    readonly activateAccountNotice: SelfHealingLocator;
     readonly forgotPasswordLink:   SelfHealingLocator;
 
     private readonly page:    Page;
@@ -41,14 +40,13 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
 
         const logger = Logger.getLogger(`LoginPageSelfHealing-${testName}`);
 
-        this.signInTriggerButton  = SelfHealingLocator.from(page, loginLocators.signInTriggerButton,  logger, aiProvider);
         this.emailInput           = SelfHealingLocator.from(page, loginLocators.emailInput,           logger, aiProvider);
         this.passwordInput        = SelfHealingLocator.from(page, loginLocators.passwordInput,        logger, aiProvider);
         this.signInSubmitButton   = SelfHealingLocator.from(page, loginLocators.signInSubmitButton,   logger, aiProvider);
         this.signInModal          = SelfHealingLocator.from(page, loginLocators.signInModal,          logger, aiProvider);
         this.errorToast           = SelfHealingLocator.from(page, loginLocators.errorToast,           logger, aiProvider);
         this.invalidFormatMsg     = SelfHealingLocator.from(page, loginLocators.invalidFormatMsg,     logger, aiProvider);
-        this.unverifiedEmailToast = SelfHealingLocator.from(page, loginLocators.unverifiedEmailToast, logger, aiProvider);
+        this.activateAccountNotice = SelfHealingLocator.from(page, loginLocators.activateAccountNotice, logger, aiProvider);
         this.forgotPasswordLink   = SelfHealingLocator.from(page, loginLocators.forgotPasswordLink,   logger, aiProvider);
     }
 
@@ -63,16 +61,6 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
 
     // ── Action Methods ───────────────────────────────────────────────────────
 
-    /** Click the main-page trigger to open the sign-in modal */
-    async openSignInModal(): Promise<void> {
-        await test.step('Open sign-in modal', async () => {
-            // The auth page needs a few seconds to render after navigation, which is longer than the
-            // 2 s default probe. Without a bigger budget the primary selector is reported as failed and
-            // self-healing runs for nothing — the button is simply not in the DOM yet.
-            await this.actions.click(await this.signInTriggerButton.get(15000), 'Click Sign in trigger to open modal');
-        });
-    }
-
     /**
      * Fill email + password inside an already-open modal and click submit.
      * Call openSignInModal() first if the modal is not yet open.
@@ -86,20 +74,21 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
     }
 
     /**
-     * Convenience method: open modal + fill + submit in one call.
-     * Use fillAndSubmitSignInForm() instead when asserting the modal state mid-flow.
+     * Open the auth page and sign in with the given account. Used as setup by non-Login specs;
+     * the caller still asserts the landing page (e.g. homePage.waitForDashboardLoaded()).
      */
-    async login(email = '', password = ''): Promise<void> {
-        await test.step(`Login: ${email}`, async () => {
-            await this.openSignInModal();
+    async signInAs(email: string, password: string): Promise<void> {
+        await test.step(`Sign in as ${email}`, async () => {
+            await this.navigateToLogin();
             await this.fillAndSubmitSignInForm(email, password);
         });
     }
+    
 
     /** Click "Forgot password?" in the already-open sign-in modal */
     async openForgotPasswordForm(): Promise<void> {
         await test.step('Open forgot-password form', async () => {
-            await this.actions.click(await this.forgotPasswordLink.get(), 'Click Forgot password?');
+            await this.actions.click(await this.forgotPasswordLink.get(15000), 'Click Forgot password?');
         });
     }
 
@@ -121,25 +110,16 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
 
     // ── Assertion Methods ────────────────────────────────────────────────────
 
-    /** Assert the main auth page is loaded with the Sign in trigger visible */
+    /** Assert the main auth page is loaded with the inline sign-in form visible */
     async assertAuthPageVisible(): Promise<void> {
         await test.step('Assert auth page is visible', async () => {
+            // The app needs a few seconds to boot and redirect / → /auth — wait for the form first
+            // (longer than the 2 s probe default), so the URL check below runs on a settled page.
+            await this.assert.toBeVisible(await this.signInModal.get(15000), 'Sign-in form is visible');
             await this.assert.toHaveURL(/\/auth/, 'Auth page URL contains /auth');
-            // Same first-render delay as openSignInModal() — probe for longer than the 2 s default.
-            await this.assert.toBeVisible(await this.signInTriggerButton.get(15000), 'Sign in trigger button is visible');
         });
     }
 
-    /** Assert the sign-in modal is open with all form elements present */
-    async assertSignInModalVisible(): Promise<void> {
-        await test.step('Assert sign-in modal is visible', async () => {
-            await this.assert.toBeVisible(await this.signInModal.get(),         'Sign-in modal is visible');
-            await this.assert.toBeVisible(await this.emailInput.get(),          'Email input is visible');
-            await this.assert.toBeVisible(await this.passwordInput.get(),       'Password input is visible');
-            await this.assert.toBeVisible(await this.signInSubmitButton.get(),  'Sign in submit button is visible');
-            await this.assertAuthPageVisible();
-        });
-    }
 
     /** Assert the error snackbar is displayed after a failed sign-in attempt */
     async assertErrorToastVisible(): Promise<void> {
@@ -156,9 +136,9 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
     }
 
     /** Assert the "Please, verify your email!" snackbar is visible after signing in with an unverified email */
-    async assertUnverifiedEmailToastVisible(): Promise<void> {
-        await test.step('Assert unverified email toast is visible', async () => {
-            await this.assert.toBeVisible(await this.unverifiedEmailToast.get(), 'Unverified email toast is visible');
+    async assertUnactivatedAccount(): Promise<void> {
+        await test.step('Assert "Activate your account to sign in" notice is visible', async () => {
+            await this.assert.toBeVisible(await this.activateAccountNotice.get(), '"Activate your account to sign in" notice is visible');
         });
     }
 }

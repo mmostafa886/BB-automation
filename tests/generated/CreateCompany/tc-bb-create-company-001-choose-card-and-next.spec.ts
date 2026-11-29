@@ -10,9 +10,7 @@ const input = createCompanyInputs.chooseCardAndGoNext;
 test.describe('CreateCompany - Describe step', () => {
     test(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // ── Sign in ──────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 
         // ── Open the Create New Company wizard ───────────────────────────────

@@ -8,9 +8,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
 test(`Step 2 - TC 012: Verify customer count above 5× the benchmark ceiling triggers Volume above typical range with the entered count and category @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.volumeAboveTypicalRange.mail,
+    await pomSelfHealing.loginPage.signInAs(realityCheckInputs.volumeAboveTypicalRange.mail,
             realityCheckInputs.volumeAboveTypicalRange.password);
     await pomSelfHealing.homePage.assertPageLoaded();
     // Navigate to Reality Check Page

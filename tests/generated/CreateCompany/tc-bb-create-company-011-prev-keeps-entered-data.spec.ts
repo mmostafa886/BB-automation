@@ -12,9 +12,7 @@ test.describe('CreateCompany - Prev button', () => {
         const wizard = pomSelfHealing.createCompanyPage;
 
         // ── Sign in ──────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 
         // ── Fill steps 1–4 ───────────────────────────────────────────────────

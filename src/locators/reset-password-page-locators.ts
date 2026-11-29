@@ -35,11 +35,13 @@ export const resetPasswordLocators = {
     },
 
     successMessage: {
-        // Generic info snackbar — "Password changed successfully"
-        selector: 'div[class="info snackbar-container"]',
+        // Inline success notice — shown for ~5 s before the page auto-redirects into the app
+        selector: (page) => page.locator('div.notice--success[role="status"]')
+            .filter({ hasText: 'Your password has been updated' }),
         metadata: {
-            role: 'alert',
-            description: 'snackbar confirming the password was changed',
+            role: 'status',
+            text: 'Your password has been updated',
+            description: '"Your password has been updated" notice confirming the password was changed',
         },
     },
 

@@ -10,9 +10,7 @@ const input = realityCheckInputs.continueEnabledWhenAllSelected;
 test(`Step 1 - TC 012: Verify Continue is enabled once the idea, category, country and founder situation are all selected @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+    await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 
     await realityCheck.navigateToRealityCheck();

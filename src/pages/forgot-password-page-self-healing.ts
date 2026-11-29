@@ -85,7 +85,7 @@ export class ForgotPasswordPageSelfHealing extends SelfHealingPageBase {
         await test.step('Assert reset instructions were sent', async () => {
             await this.assert.toContainText(
                 await this.confirmationMessage.get(),
-                'You will receive an email with instructions to reset your password',
+                'Check your email',
                 'Reset-instructions confirmation is shown',
             );
         });

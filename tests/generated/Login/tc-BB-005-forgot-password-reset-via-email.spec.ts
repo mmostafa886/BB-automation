@@ -50,7 +50,7 @@ test.describe('Login - Forgot password', () => {
             const newPassword = generateStrongPassword();
 
             await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.openSignInModal();
+            await pomSelfHealing.loginPage.assertAuthPageVisible();
             await pomSelfHealing.loginPage.openForgotPasswordForm();
 
             const requestedAt = await pomSelfHealing.forgotPasswordPage.requestPasswordReset(email);
@@ -61,7 +61,7 @@ test.describe('Login - Forgot password', () => {
             await pomSelfHealing.resetPasswordPage.assertPasswordChanged();
 
             await pomSelfHealing.loginPage.signOutByClearingSession();
-            await pomSelfHealing.loginPage.login(email, newPassword);
+            await pomSelfHealing.loginPage.fillAndSubmitSignInForm(email, newPassword);
             await pomSelfHealing.homePage.assertPageLoaded();
         },
     );

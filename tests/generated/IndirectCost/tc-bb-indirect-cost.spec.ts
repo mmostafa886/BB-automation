@@ -40,9 +40,7 @@ for (const input of inputs) {
         const indirectCost = pomSelfHealing.indirectCostPage;
 
         // ── Sign in ────────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.assertPageLoaded();
 
         // ── Pick company & forecast, open the Financial Plan ──────────────────
