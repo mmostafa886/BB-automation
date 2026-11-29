@@ -11,7 +11,6 @@ test(`Step 1 - TC 003: Verify the Live Preview scores the handmade organic skinc
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 

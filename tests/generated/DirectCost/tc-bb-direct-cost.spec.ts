@@ -43,7 +43,6 @@ test.describe('DirectCost - Add / edit / duplicate / delete a direct cost', () =
             const directCost = pomSelfHealing.directCostPage;
 
             await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.openSignInModal();
             await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
                 directCostInputs[0].mail,
                 directCostInputs[0].password,

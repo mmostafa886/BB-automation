@@ -11,7 +11,6 @@ test(`Step 1 - TC 005: Verify the Live Preview scores the handmade soap idea as 
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 

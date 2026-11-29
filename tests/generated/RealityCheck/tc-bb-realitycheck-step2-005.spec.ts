@@ -9,7 +9,6 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 test(`Step 2 - TC 005: Verify customer-type selection is required @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
         await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
         await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.customerTypeRequired.mail,
                 realityCheckInputs.customerTypeRequired.password);
         await pomSelfHealing.homePage.assertPageLoaded();

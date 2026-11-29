@@ -11,7 +11,6 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 test.skip(`Step 2 - TC 002: Verify monthly revenue calculations support decimal prices correctly @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
         await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
         await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.decimalPriceRevenue.mail,
                 realityCheckInputs.decimalPriceRevenue.password);
         await pomSelfHealing.homePage.assertPageLoaded();

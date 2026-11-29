@@ -9,7 +9,6 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 test(`Step 2 - TC 015: Verify "Clear revenue assumption" appears when no warnings apply and displays the calculated revenue and currency @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.conservativeCustomerProjection.mail,
             realityCheckInputs.conservativeCustomerProjection.password);
     await pomSelfHealing.homePage.assertPageLoaded();

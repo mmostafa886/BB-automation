@@ -11,7 +11,6 @@ test(`Step 1 - TC 010: Verify the country drop-down lists 42 countries with "Oth
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 

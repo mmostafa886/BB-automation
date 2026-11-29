@@ -11,7 +11,6 @@ test(`Step 1 - TC 011: Verify step 1 can be completed with a valid idea and Cont
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 

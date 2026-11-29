@@ -11,7 +11,6 @@ test(`Step 1 - TC 009: Verify the Industry Lens reflects the selected business c
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 

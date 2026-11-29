@@ -13,7 +13,6 @@ test.describe('CreateCompany - Company Details step', () => {
 
         // ── Sign in ──────────────────────────────────────────────────────────
         await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
         await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 

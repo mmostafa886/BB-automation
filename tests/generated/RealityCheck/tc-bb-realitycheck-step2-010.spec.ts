@@ -9,7 +9,6 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 test(`Step 2 - TC 010: Verify customer-count realism scoring for all benchmark scoring ranges @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
         await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
         await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.customerCountRealismScoring.mail,
                 realityCheckInputs.customerCountRealismScoring.password);
         await pomSelfHealing.homePage.assertPageLoaded();

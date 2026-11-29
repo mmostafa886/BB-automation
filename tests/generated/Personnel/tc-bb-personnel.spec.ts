@@ -92,7 +92,6 @@ test.describe('Personnel - Add / edit / duplicate / delete a personnel entry', (
             const personnel = pomSelfHealing.personnelPage;
 
             await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.openSignInModal();
             await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
                 personnelInputs[0].mail,
                 personnelInputs[0].password,

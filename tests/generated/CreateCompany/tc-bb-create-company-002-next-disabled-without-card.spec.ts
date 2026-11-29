@@ -11,7 +11,6 @@ test.describe('CreateCompany - Describe step', () => {
     test(`${input.test} @createcompany @automation @negative`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // ── Sign in ──────────────────────────────────────────────────────────
         await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
         await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 

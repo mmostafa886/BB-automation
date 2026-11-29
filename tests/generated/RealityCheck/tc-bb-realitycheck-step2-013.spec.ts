@@ -9,7 +9,6 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 test(`Step 2 - TC 013: Verify B2B customer-count thresholds trigger the aggressive-target and high-dependency warnings with the correct dynamic count @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
     await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
     await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.b2bCustomerCountThresholds.mail,
             realityCheckInputs.b2bCustomerCountThresholds.password);
     await pomSelfHealing.homePage.assertPageLoaded();

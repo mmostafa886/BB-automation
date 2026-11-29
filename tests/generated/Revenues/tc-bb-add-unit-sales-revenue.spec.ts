@@ -30,7 +30,6 @@ test.describe('Revenues - Add a Unit Sales revenue', () => {
         async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
             // ── Sign in ────────────────────────────────────────────────────────────
             await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.openSignInModal();
             await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
                 revenuesInputs[0].mail,
                 revenuesInputs[0].password,

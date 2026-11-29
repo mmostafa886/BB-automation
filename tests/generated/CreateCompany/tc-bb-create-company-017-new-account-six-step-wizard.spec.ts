@@ -13,7 +13,6 @@ test.describe('CreateCompany - New account wizard', () => {
 
         // ── Sign in — a new account lands on the wizard by itself ────────────
         await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
         await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
         await wizard.waitForWizardLoaded();
 

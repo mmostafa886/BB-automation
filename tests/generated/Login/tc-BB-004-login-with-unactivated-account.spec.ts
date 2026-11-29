@@ -36,19 +36,16 @@ test.describe('Login - Unactivated account', () => {
             const uniqueEmail = `${RandomNumberGenerator.unique()}${email}`;
 
             await pomSelfHealing.loginPage.navigateToLogin();
-
-            await pomSelfHealing.signUpPage.openSignupPopUp();
+            await pomSelfHealing.signUpPage.openSignupForm();
             await pomSelfHealing.signUpPage.fillEmail('unactivated', uniqueEmail);
             await pomSelfHealing.signUpPage.fillPassword(password);
             await pomSelfHealing.signUpPage.fillFirstName(firstName);
             await pomSelfHealing.signUpPage.fillLastName(lastName);
-            await pomSelfHealing.signUpPage.validSighupAssertion();
-            await pomSelfHealing.signUpPage.closeSignupPopUp();
-
-            await pomSelfHealing.loginPage.openSignInModal();
-            await pomSelfHealing.loginPage.assertSignInModalVisible();
+            await pomSelfHealing.signUpPage.clickSignUpBtn();
+            await pomSelfHealing.signUpPage.validSignupAssertion();
+            await pomSelfHealing.loginPage.navigateToLogin();
             await pomSelfHealing.loginPage.fillAndSubmitSignInForm(uniqueEmail, password);
-            await pomSelfHealing.loginPage.assertUnverifiedEmailToastVisible();
+            await pomSelfHealing.loginPage.assertUnactivatedAccount();
         },
     );
 

@@ -32,8 +32,6 @@ test.describe('Login - Sign in with valid credentials', () => {
 
             await pomSelfHealing.loginPage.navigateToLogin();
             await pomSelfHealing.loginPage.assertAuthPageVisible();
-            await pomSelfHealing.loginPage.openSignInModal();
-            await pomSelfHealing.loginPage.assertSignInModalVisible();
             await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
                 loginData.validUser.email,
                 loginData.validUser.password,
