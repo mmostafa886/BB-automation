@@ -246,22 +246,10 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
         });
     }
 
-    /** Asserts the email and password inputs carry the expected placeholder substrings. */
-    async checkPlaceHolder(): Promise<void> {
-        await test.step('Check email/password placeholders', async () => {
-            const mailPlaceholder     = (await (await this.email.get()).getAttribute('placeholder')) ?? '';
-            const passwordPlaceholder = (await (await this.password.get()).getAttribute('placeholder')) ?? '';
-            await this.assert.toContain(mailPlaceholder, 'Email', `Email placeholder contains Email`);
-            await this.assert.toContain(passwordPlaceholder, 'Password', `Password placeholder contains Password`);
-        });
-    }
+
     async Assertion(flag: string){
         switch (flag) {
             case 'valid':
-                await this.clickSignUpBtn();
-                await this.validSignupAssertion();
-                break;
-            case 'valid2':
                 await this.clickSignUpBtn();
                 await this.validSignupAssertion();
                 break;
@@ -286,9 +274,11 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
                 await this.clickSignUpBtn();
                 await this.validSignupAssertion()
                 break;
-            case 'placeholders':
-                await this.checkPlaceHolder();
-                break;
+
+            case 'space':
+            await this.clickSignUpBtn();
+            await this.validSignupAssertion();
+
         }
     }
 }

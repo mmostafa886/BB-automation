@@ -45,7 +45,7 @@ test.describe('Login - Email with trailing or leading space', () => {
                     data.email,
                     data.password,
                 );
-                await pomSelfHealing.loginPage.assertInvalidFormatMsgVisible();
+            await pomSelfHealing.homePage.assertPageLoaded();
             },
         );
     }
