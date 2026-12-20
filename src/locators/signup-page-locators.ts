@@ -1,92 +1,90 @@
 import type { LocatorDefinition } from '../utils/self-healing-locator';
 
 /**
- * Locator repository for SignUpSelfHealing — BznsBuilder sign-up / registration modal.
+ * Locator repository for SignUpSelfHealing — BznsBuilder sign-up / registration page.
  *
- * Converted from the legacy TestCafe page object `SignUp` (locators.js).
- * Covers the auth landing buttons, the social-login options, the register form
- * (email / password / first & last name), and the inline validation + success messages.
+ * Sign-up is now a full page (/auth/register), reached from the "Sign up" link on /auth —
+ * no longer a modal. Covers the language switcher, the social-login options, the register form
+ * (first & last name / email / password), and the inline validation + success messages.
  *
- * Conversion notes:
- *   - `withAttribute(attr, val)`  → `[attr="val"]` CSS attribute selector.
- *   - `withExactText(text)`       → `(page) => page.getByText(text, { exact: true })` factory.
- *   - `.nth(n)`                   → `(page) => page.locator(...).nth(n)` factory.
- *   - All selectors should be re-verified against https://uat-app.bznsbuilder.com/.
+ * Note: `auto-button-register` is used twice — an <a> "Sign up" link on /auth and the
+ * <button> submit on /auth/register — so selectors are qualified by tag.
+ *
+ * Verified against https://uat-app.bznsbuilder.com/auth/register unless marked otherwise.
  */
 export const signupLocators = {
 
     languageBtn: {
-        // Language switcher button on the auth landing page
-        selector: '.btn-language',
+        // Language switcher button (shows "العربية" in English, "English" in Arabic)
+        selector: 'button[data-automation-test="auto-button-language"]',
         metadata: {
             role: 'button',
-            description: 'language switcher button on the auth landing page',
+            description: 'language switcher button on the auth pages',
         },
     },
 
     socialMediaButtons: {
-        // Social-login button group (Gmail / Linkedin)
+        // Social-login button group (Google / LinkedIn)
         selector: '.btn-social',
         metadata: {
-            description: 'social media login button(s) on the auth modal',
+            description: 'social media login button(s) on the auth pages',
         },
     },
 
-    signUpPopUp: {
-        // Opens the register (sign-up) modal
-        selector: 'button[data-automation-test="auto-button-registerOpen"]',
+    signUpFormBtn: {
+        // "Sign up" link on /auth — navigates to /auth/register
+        selector: 'a[data-automation-test="auto-button-register"]',
         metadata: {
-            role: 'button',
-            description: 'button that opens the register/sign-up modal on the auth landing page',
+            role: 'link',
+            text: 'Sign up',
+            description: '"Sign up" link on the auth sign-in page that opens the register page',
+        },
+    },
+
+    signInFormBtn: {
+        // "Sign in" link on /auth/register — navigates back to /auth.
+        // Tag-qualified: the sign-in submit <button> on /auth shares this data-automation-test.
+        selector: 'a[data-automation-test="auto-button-login"]',
+        metadata: {
+            role: 'link',
+            text: 'Sign in',
+            description: '"Sign in" link on the register page that opens the sign-in form',
         },
     },
     // ─── Social login options ────────────────────────────────────────────────
     googleButton: {
-        // "Continue With Gmail" social-login option — .btn-social filtered by its own text,
-        // since both social buttons share identical markup/classes otherwise
-        selector: (page) => page.locator('.btn-social').filter({ hasText: 'Continue With Gmail' }),
+        // .btn-social filtered by its own text — both social buttons share identical markup
+        selector: (page) => page.locator('.btn-social').filter({ hasText: 'Google' }),
         metadata: {
-            role: 'button',
-            text: 'Continue With Gmail',
-            description: 'Continue With Gmail social-login option in the auth modal',
+            text: 'Google',
+            description: 'Google social-login option on the auth pages',
         },
     },
     linkedinButton: {
-        // "Continue With Linkedin" social-login option — .btn-social filtered by its own text,
-        // since both social buttons share identical markup/classes otherwise
-        selector: (page) => page.locator('.btn-social').filter({ hasText: 'Continue With Linkedin' }),
+        // .btn-social filtered by its own text — both social buttons share identical markup
+        selector: (page) => page.locator('.btn-social').filter({ hasText: 'LinkedIn' }),
         metadata: {
-            role: 'button',
-            text: 'Continue With Linkedin',
-            description: 'Continue With Linkedin social-login option in the auth modal',
-        },
-    },
-
-    // ─── Modal controls ──────────────────────────────────────────────────────
-    // NOTE: the legacy `closeBtn` (`.model-close > fa-icon > svg`) was commented out in the
-    // source and is intentionally omitted. `closeBtn2` below is the active close control.
-    closeBtn: {
-        // Closes the auth (sign-up / sign-in) modal
-        selector: 'span[data-automation-test="auto-button-authModalClose"]',
-        metadata: {
-            description: 'close button (X) of the auth sign-up/sign-in modal',
+            text: 'LinkedIn',
+            description: 'LinkedIn social-login option on the auth pages',
         },
     },
 
     // ─── Register form fields ────────────────────────────────────────────────
     email: {
-        // Email input on the register form
         selector: 'input[data-automation-test="auto-input-email"]',
         metadata: {
             role: 'textbox',
+            label: 'Email',
+            placeholder: 'name@company.com',
             description: 'email input on the register/sign-up form',
         },
     },
 
     password: {
-        // Password input on the register form
         selector: 'input[data-automation-test="auto-input-password"]',
         metadata: {
+            label: 'Password',
+            placeholder: 'At least 8 characters',
             description: 'password input on the register/sign-up form',
         },
     },
@@ -96,50 +94,52 @@ export const signupLocators = {
         selector: 'button[data-automation-test="auto-button-register"]',
         metadata: {
             role: 'button',
+            name: 'Sign up',
+            text: 'Sign up',
             description: 'register/sign-up submit button',
         },
     },
 
     firstName: {
-        // First-name input — first `auto-input-name` instance on the form
         selector: 'input[data-automation-test="auto-input-name"]',
         metadata: {
-            description: 'first-name input (first auto-input-name instance) on the register/sign-up form',
+            role: 'textbox',
+            label: 'First name',
+            description: 'first-name input on the register/sign-up form',
         },
     },
 
     lastName: {
-        // Last-name input — second `auto-input-name` instance on the form
-        selector:'input[data-automation-test="auto-input-name"]',
+        selector: 'input[data-automation-test="auto-input-lastName"]',
         metadata: {
-            description: 'last-name input (second auto-input-name instance) on the register/sign-up form',
+            role: 'textbox',
+            label: 'Last name',
+            description: 'last-name input on the register/sign-up form',
         },
     },
 
     // ─── Validation / success messages ───────────────────────────────────────
     requiredMsg: {
-        // "This field is required" inline validation — exact text
-        // NOTE: an empty PASSWORD does not show this text — it renders the password-strength
-        // message instead (see invalidPasswordFormatMsg), since a blank value fails that check too.
-        selector: 'span[class="error ng-star-inserted"]',
+        // Each empty field now has its own message ("Enter your first name", "Enter your last name",
+        // "Enter your email address", "Create a password") — matches any of them
+        selector: (page) => page.locator('span.error').filter({
+            hasText: /Enter your (first name|last name|email address)|Create a password/,
+        }),
         metadata: {
-            text: 'This field is required',
-            description: 'required-field inline validation message on the register/sign-up form (e.g. empty email)',
+            description: 'required-field inline validation message(s) on the register/sign-up form',
         },
     },
 
     invalidMailFormatMsg: {
-        // "Invalid email format" inline validation — exact text
-        selector: 'span[class="error ng-star-inserted"]',
+        selector: (page) => page.locator('span.error').filter({ hasText: 'Enter a valid email' }),
         metadata: {
-            text: 'Invalid email format',
+            text: 'Enter a valid email, like name@company.com',
             description: 'invalid email format validation message on the register/sign-up form',
         },
     },
 
     existedEmailMsg: {
-        // "The email has already been taken" inline validation — exact text
-        selector: 'span[class="error ng-star-inserted"]',
+        selector: (page) => page.locator('span.error').filter({ hasText: 'The email has already been taken' }),
         metadata: {
             text: 'The email has already been taken',
             description: 'duplicate-email validation message on the register/sign-up form',
@@ -147,22 +147,24 @@ export const signupLocators = {
     },
 
     invalidPasswordFormatMsg: {
-        // Password-strength validation — exact text
-        selector: 'span[class="error ng-star-inserted"]',
+        // Password strength is now a rules checklist under the field; met rules get `is-met`.
+        // Matches the checklist while at least one rule is still unmet.
+        selector: 'ul.rules:has(li:not(.is-met))',
         metadata: {
-            text: 'Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character.',
-            description: 'password-strength validation message on the register/sign-up form',
+            description: 'password-rules checklist with at least one unmet rule on the register/sign-up form',
         },
     },
 
-    successMsg: {
-        // "Please check your email to verify your account" success message — exact text
-        selector: 'div[class="info snackbar-container"]',
+    activationNotice: {
+        // Inline activation notice shown on the register page after a successful sign-up
+        selector: (page) => page.locator('app-auth-notice div.notice[role="status"]')
+            .filter({ hasText: 'Check your inbox to activate your account' }),
         metadata: {
-            text: 'Please check your email to verify your account.',
-            description: 'success message shown after a successful registration',
+            role: 'status',
+            text: 'Check your inbox to activate your account',
+            description: '"Check your inbox to activate your account" notice shown after a successful registration',
         },
     },
-   
+
 
 } satisfies Record<string, LocatorDefinition>;

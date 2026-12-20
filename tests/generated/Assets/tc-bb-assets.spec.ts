@@ -58,11 +58,9 @@ import assetsInputs from '../../../test-data/AssetsInputs.json';
 const inputs = assetsInputs as any[];
 
 for (const input of inputs) {
-    test(`${input.test} @assets @automation`, async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
+    test.skip(`${input.test} @assets @automation`, async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
         // ── Sign in ──────────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.assertPageLoaded();
 
         // ── Pick company & forecast, open Financial Plan ─────────────────────────

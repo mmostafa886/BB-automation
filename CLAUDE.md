@@ -128,6 +128,8 @@ Invoke with `/<skill-name>`. Full pipeline diagrams: `docs/skills-index.md`.
 | `/execute-and-fix-tests` | Run → inspect failures via MCP browser → fix → re-run |
 | `/analyze-trace` | Parse `trace.zip`, classify failure, apply fix |
 | `/resolve-merge-conflicts` | Merge/rebase/cherry-pick stopped on conflicts (or a merge left things broken) → classify, resolve, run affected tests from both sides |
+| `/run-ci` | Trigger a GitHub Actions test workflow (module / tag / full suite), watch it, report failures |
+| `/create-pr` | Branch → lint → commit → push → open a PR against `main` with a Verification section |
 | `/tcs-to-jira` | Push local TCs to Jira as Epic + Task issues |
 | `/patch-jira-tc-labels` | Update TC issue labels in Jira |
 

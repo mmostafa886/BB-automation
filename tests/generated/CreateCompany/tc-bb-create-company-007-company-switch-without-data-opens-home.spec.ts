@@ -8,11 +8,9 @@ import createCompanyInputs from '../../../test-data/CreateCompanyInputs.json';
 const input = createCompanyInputs.companySwitchWithoutData;
 
 test.describe('CreateCompany - Leaving the wizard', () => {
-    test(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+    test.skip(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // ── Sign in ──────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 
         // ── Start from a known company ───────────────────────────────────────

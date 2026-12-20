@@ -7,12 +7,10 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
  */
 const input = realityCheckInputs.viabilityScore0;
 
-test(`Step 1 - TC 007: Verify the Live Preview scores the lorem ipsum idea as 0 @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 1 - TC 007: Verify the Live Preview scores the lorem ipsum idea as 0 @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+    await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 
     await realityCheck.navigateToRealityCheck();

@@ -49,7 +49,7 @@ export class ResetPasswordPageSelfHealing extends SelfHealingPageBase {
         await test.step('Assert password was changed', async () => {
             await this.assert.toContainText(
                 await this.successMessage.get(),
-                'Password changed successfully',
+                'Your password has been updated',
                 'Password-changed confirmation is shown',
             );
         });

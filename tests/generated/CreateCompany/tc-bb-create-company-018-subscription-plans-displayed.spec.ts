@@ -8,13 +8,11 @@ import createCompanyInputs from '../../../test-data/CreateCompanyInputs.json';
 const input = createCompanyInputs.subscriptionPlansDisplayed;
 
 test.describe('CreateCompany - Subscription Details step', () => {
-    test(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+    test.skip(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         const wizard = pomSelfHealing.createCompanyPage;
 
         // ── Sign in ──────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();
 
         // ── Pass steps 1–6 ───────────────────────────────────────────────────

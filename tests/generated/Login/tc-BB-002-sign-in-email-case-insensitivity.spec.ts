@@ -40,8 +40,6 @@ test.describe('Login - Email case insensitivity', () => {
 
             await pomSelfHealing.loginPage.navigateToLogin();
             await pomSelfHealing.loginPage.assertAuthPageVisible();
-            await pomSelfHealing.loginPage.openSignInModal();
-            await pomSelfHealing.loginPage.assertSignInModalVisible();
             await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
                 loginData.caseSensitiveUser.email,
                 loginData.caseSensitiveUser.password,

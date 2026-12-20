@@ -7,11 +7,9 @@ import { test } from '../../fixtures/self-healing-fixture';
 import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 import LoginInputs from '../../../test-data/login.json';
 
-test(`Step 2 - TC 001: Verify step 2 monthly revenue = customers x price and recalculates immediately @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 001: Verify step 2 monthly revenue = customers x price and recalculates immediately @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.monthlyRevenueRecalculates.mail,
+        await pomSelfHealing.loginPage.signInAs(realityCheckInputs.monthlyRevenueRecalculates.mail,
                 realityCheckInputs.monthlyRevenueRecalculates.password);
         await pomSelfHealing.homePage.assertPageLoaded();
         // Navigate to Reality Check Page

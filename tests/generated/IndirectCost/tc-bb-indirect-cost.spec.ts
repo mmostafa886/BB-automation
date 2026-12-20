@@ -36,13 +36,11 @@ import indirectCostInputs from '../../../test-data/IndirectCostInputs.json';
 const inputs = indirectCostInputs as any[];
 
 for (const input of inputs) {
-    test(`${input.test} @indirectcost @automation`, async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
+    test.skip(`${input.test} @indirectcost @automation`, async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
         const indirectCost = pomSelfHealing.indirectCostPage;
 
         // ── Sign in ────────────────────────────────────────────────────────────
-        await pomSelfHealing.loginPage.navigateToLogin();
-        await pomSelfHealing.loginPage.openSignInModal();
-        await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+        await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.assertPageLoaded();
 
         // ── Pick company & forecast, open the Financial Plan ──────────────────

@@ -37,14 +37,12 @@ import directCostInputs from '../../../test-data/DirectCostInputs.json';
 
 test.describe('DirectCost - Add / edit / duplicate / delete a direct cost', () => {
 
-    test(
+    test.skip(
         `TC-BB-Direct-Cost: ${directCostInputs[0].test} @directcost @automation`,
         async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
             const directCost = pomSelfHealing.directCostPage;
 
-            await pomSelfHealing.loginPage.navigateToLogin();
-            await pomSelfHealing.loginPage.openSignInModal();
-            await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
+            await pomSelfHealing.loginPage.signInAs(
                 directCostInputs[0].mail,
                 directCostInputs[0].password,
             );

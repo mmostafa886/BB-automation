@@ -28,10 +28,10 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
     // ── Auth landing / social ────────────────────────────────────────────────
     readonly languageBtn:         SelfHealingLocator;
     readonly socialMediaButtons:  SelfHealingLocator;
-    readonly signUpPopUp:         SelfHealingLocator;
     readonly googleButton:        SelfHealingLocator;
     readonly linkedinButton:      SelfHealingLocator;
-    readonly closeBtn:            SelfHealingLocator;
+    readonly signUpFormBtn:       SelfHealingLocator;
+    readonly signInFormBtn:       SelfHealingLocator;
 
     // ── Register form fields ──────────────────────────────────────────────────
     readonly email:               SelfHealingLocator;
@@ -45,7 +45,7 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
     readonly invalidMailFormatMsg:    SelfHealingLocator;
     readonly existedEmailMsg:         SelfHealingLocator;
     readonly invalidPasswordFormatMsg: SelfHealingLocator;
-    readonly successMsg:              SelfHealingLocator;
+    readonly activationNotice:        SelfHealingLocator;
 
     private readonly page:    Page;
     private readonly actions: AdvancedActionsHelper;
@@ -63,12 +63,12 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
 
         this.languageBtn             = make(signupLocators.languageBtn);
         this.socialMediaButtons      = make(signupLocators.socialMediaButtons);
-        this.signUpPopUp             = make(signupLocators.signUpPopUp);
         this.googleButton            = make(signupLocators.googleButton);
         this.linkedinButton          = make(signupLocators.linkedinButton);
-        this.closeBtn                = make(signupLocators.closeBtn);
         this.email                   = make(signupLocators.email);
         this.password                = make(signupLocators.password);
+        this.signUpFormBtn           = make(signupLocators.signUpFormBtn);
+        this.signInFormBtn           = make(signupLocators.signInFormBtn);
         this.signUpBtn               = make(signupLocators.signUpBtn);
         this.firstName               = make(signupLocators.firstName);
         this.lastName                = make(signupLocators.lastName);
@@ -76,7 +76,7 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
         this.invalidMailFormatMsg    = make(signupLocators.invalidMailFormatMsg);
         this.existedEmailMsg         = make(signupLocators.existedEmailMsg);
         this.invalidPasswordFormatMsg = make(signupLocators.invalidPasswordFormatMsg);
-        this.successMsg              = make(signupLocators.successMsg);
+        this.activationNotice        = make(signupLocators.activationNotice);
     }
 
     /** Whitespace-tolerant exact-match RegExp for TestCafe `withExactText`-style matching. */
@@ -97,36 +97,6 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
      * referenced `this.*` fields that never existed on the wrapper class). Its assertion is
      * reconstructed here against the visible Arabic sign-in text via a runtime locator — verify.
      */
-    async checkLanguage(): Promise<void> {
-        await test.step('Check sign-up modal Arabic language copy', async () => {
-            const loginWithGoogle   = 'الدخول بحساب جوجل';
-            const loginWithLinkedin = 'الدخول بحساب لينكد ان';
-            const signUpTab         = 'اشترك معنا';
-            const signInTab         = 'تسجيل الدخول';
-            const emailLabel        = 'ادخل البريد الالكترونى';
-            const passwordLabel     = 'ادخل كلمة المرور';
-            const signUpBtnText     = 'أشترك';
-            const signInSpanText    = 'تسجيل الدخول';
-
-            await this.actions.click(await this.languageBtn.get())
-
-            // Social-login option labels (span.withExactText → runtime span locator)
-            await this.assert.toBeVisible(this.page.locator('span').filter({ hasText: this.exactText(loginWithGoogle) }), 'Google login label is present');
-            await this.assert.toBeVisible(this.page.locator('span').filter({ hasText: this.exactText(loginWithLinkedin) }), 'Linkedin login label is present');
-
-            // Sign-up / sign-in tab copy
-            await this.assert.toContainText(await this.signUpPopUp.get(), signUpTab, 'Sign-up tab contains Arabic copy');
-            // NOTE: reconstructed signInPopUp assertion — see method JSDoc.
-            await this.assert.toContainText(this.page.getByText(signInTab).first(), signInTab, 'Sign-in tab contains Arabic copy');
-
-            await this.actions.click(await this.signUpPopUp.get(), 'Open sign-up tab');
-            await this.assert.toBeVisible(this.page.locator('label').filter({ hasText: this.exactText(emailLabel) }), 'Email field label is present');
-
-            await this.assert.toBeVisible(this.page.locator('label').filter({ hasText: this.exactText(passwordLabel) }), 'Password field label is present');
-            await this.assert.toContainText(await this.signUpBtn.get(), signUpBtnText, 'Sign-up button contains Arabic copy');
-            await this.assert.toBeVisible(this.page.locator('span').filter({ hasText: this.exactText(signInSpanText) }), 'Sign-in span text is present');
-        });
-    }
 
     /** Asserts each social-media login button exists on the auth modal. */
     async checkExistanceOfSocialMediaButtons(): Promise<void> {
@@ -142,9 +112,16 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
     }
 
     /** Opens the sign-up (register) modal from the auth landing page. */
-    async openSignupPopUp(): Promise<void> {
+    async openSignupForm(): Promise<void> {
         await test.step('Open sign-up modal', async () => {
-            await this.actions.click(await this.signUpPopUp.get(), 'Click to open the sign-up modal');
+            await this.actions.click(await this.signUpFormBtn.get(), 'Click to open the sign-up modal');
+        });
+    }
+
+    /** Opens the sign-in form from the register page via the "Already have an account? Sign in" link. */
+    async openSignInForm(): Promise<void> {
+        await test.step('Open sign-in form', async () => {
+            await this.actions.click(await this.signInFormBtn.get(), 'Click Sign in link to open the sign-in form');
         });
     }
 
@@ -157,6 +134,10 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
         await test.step(`Fill email (flag: ${flag})`, async () => {
             if (flag === 'valid' || flag=='invalidpassword') {
                 await this.actions.fill(await this.email.get(), `${RandomNumberGenerator.unique()}${email}`, 'Fill unique valid email');
+            } else if (flag === 'space') {
+                // Insert the unique id after any leading spaces so the whitespace under test survives.
+                const uniqueEmail = email.replace(/^(\s*)/, `$1${RandomNumberGenerator.unique()}`);
+                await this.actions.fill(await this.email.get(), uniqueEmail, 'Fill unique email with surrounding spaces');
             } else {
                 await this.actions.fill(await this.email.get(), email, 'Fill email');
             }
@@ -183,26 +164,22 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
             await this.actions.fill((await this.lastName.get()).last(), name, 'Fill last name');
         });
     }
+    async clickSignUpBtn(): Promise<void>{
+        await test.step('Click sign up button', async() =>{
+            await this.actions.click(await this.signUpBtn.get(), 'Click sign-up submit button');
+        })
+    }
 
     /**
      * Submits the register form and asserts the success message appears.
      * NOTE: legacy method name misspelled (`validSighupAssertion`) — preserved intentionally.
      */
-    async validSighupAssertion(): Promise<void> {
-        await test.step('Submit sign-up and assert success', async () => {
-            await this.actions.click(await this.signUpBtn.get(), 'Click sign-up submit button');
-            await this.assert.toBeVisible(await this.successMsg.get(), 'Sign-up success message is visible');
+    async validSignupAssertion(): Promise<void> {
+        await test.step('Assert sign-up success notice is visible', async () => {
+            await this.assert.toBeVisible(await this.activationNotice.get(), '"Check your inbox to activate your account" notice is visible');
         });
     }
 
-    /** Closes the sign-up modal and asserts the success message is gone while the modal trigger remains. */
-    async closeSignupPopUp(): Promise<void> {
-        await test.step('Close sign-up modal', async () => {
-            await this.actions.click(await this.closeBtn.get(), 'Click close button');
-            await this.assert.toBeHidden(await this.successMsg.get(), 'Success message is no longer present');
-            await this.assert.toBeVisible(await this.signUpPopUp.get(), 'Sign-up modal trigger is still present');
-        });
-    }
 
     /**
      * Submits a form with a blank required field and asserts the matching validation message
@@ -233,7 +210,7 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
                 2,
                 'Two required-field validation messages are shown — one for first name, one for last name',
             );
-            await this.assert.toBeHidden(await this.successMsg.get(), 'Success message is not present');
+            await this.assert.toBeHidden(await this.activationNotice.get(), 'Activation notice is not present');
         });
     }
 
@@ -250,7 +227,7 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
         await test.step('Assert duplicate-email validation', async () => {
             await this.actions.click(await this.signUpBtn.get(), 'Click sign-up submit button');
             await this.assert.toBeVisible(await this.existedEmailMsg.get(), 'Duplicate-email message is visible');
-            await this.assert.toBeHidden(await this.successMsg.get(), 'Success message is not present');
+            await this.assert.toBeHidden(await this.activationNotice.get(), 'Activation notice is not present');
         });
     }
 
@@ -269,29 +246,16 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
         await test.step('Assert password-criteria validation', async () => {
             await this.actions.click(await this.signUpBtn.get(), 'Click sign-up submit button');
             await this.assert.toBeVisible(await this.invalidPasswordFormatMsg.get(), 'Password-criteria validation message is visible');
-            await this.assert.toBeHidden(await this.successMsg.get(), 'Success message is not present');
+            await this.assert.toBeHidden(await this.activationNotice.get(), 'Activation notice is not present');
         });
     }
 
-    /** Asserts the email and password inputs carry the expected placeholder substrings. */
-    async checkPlaceHolder(): Promise<void> {
-        await test.step('Check email/password placeholders', async () => {
-            const mailPlaceholder     = (await (await this.email.get()).getAttribute('placeholder')) ?? '';
-            const passwordPlaceholder = (await (await this.password.get()).getAttribute('placeholder')) ?? '';
-            await this.assert.toContain(mailPlaceholder, 'Email', `Email placeholder contains Email`);
-            await this.assert.toContain(passwordPlaceholder, 'Password', `Password placeholder contains Password`);
-        });
-    }
+
     async Assertion(flag: string){
         switch (flag) {
             case 'valid':
-                await this.validSighupAssertion();
-                break;
-            case 'valid2':
-                await this.validSighupAssertion();
-                break;
-            case 'cancel':
-                await this.closeSignupPopUp();
+                await this.clickSignUpBtn();
+                await this.validSignupAssertion();
                 break;
             case 'empty':
                 await this.emptyFieldAssertion();
@@ -308,14 +272,19 @@ export class SignUpPageSelfHealing extends SelfHealingPageBase {
             case 'oldmail':
                 await this.oldEmailAssertion();
                 break;
+            case 'space':
+                await this.clickSignUpBtn();
+                await this.validSignupAssertion();
+                break;
             case 'invalidpassword':
                 await this.invalidPassword();
                 await this.fillPassword('Test1234!');
-                await this.validSighupAssertion()
+                await this.clickSignUpBtn();
+                await this.validSignupAssertion()
                 break;
-            case 'placeholders':
-                await this.checkPlaceHolder();
-                break;
+
+
+
         }
     }
 }

@@ -41,13 +41,11 @@ test.describe('Login - Email with trailing or leading space', () => {
 
                 await pomSelfHealing.loginPage.navigateToLogin();
                 await pomSelfHealing.loginPage.assertAuthPageVisible();
-                await pomSelfHealing.loginPage.openSignInModal();
-                await pomSelfHealing.loginPage.assertSignInModalVisible();
                 await pomSelfHealing.loginPage.fillAndSubmitSignInForm(
                     data.email,
                     data.password,
                 );
-                await pomSelfHealing.loginPage.assertInvalidFormatMsgVisible();
+            await pomSelfHealing.homePage.assertPageLoaded();
             },
         );
     }

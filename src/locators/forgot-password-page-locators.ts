@@ -21,7 +21,7 @@ export const forgotPasswordLocators = {
 
     resetButton: {
         // The app reuses the sign-up form's "auto-button-register" attribute for this button.
-        selector: 'button[data-automation-test="auto-button-register"]:visible',
+        selector: 'button[data-automation-test="auto-button-sendResetLink"]',
         metadata: {
             role: 'button',
             name: 'Password Reset',
@@ -31,11 +31,13 @@ export const forgotPasswordLocators = {
     },
 
     confirmationMessage: {
-        // Generic info snackbar — the same component the sign-up success message uses.
-        selector: 'div[class="info snackbar-container"]',
+        // Inline "Check your email" status notice. Also matches the inline API error banner, so the
+        // rate-limit reply ("Please wait N seconds") is read through the same locator.
+        // NOTE: the rate-limit banner's markup is assumed (same as the sign-in error) — not yet seen.
+        selector: 'div.notice[role="status"], div.api-error[role="alert"]',
         metadata: {
-            role: 'alert',
-            description: 'snackbar confirming that password-reset instructions were emailed',
+            role: 'status',
+            description: 'notice confirming that password-reset instructions were emailed',
         },
     },
 

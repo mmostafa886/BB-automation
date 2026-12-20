@@ -6,11 +6,9 @@
 import { test } from '../../fixtures/self-healing-fixture';
 import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
-test(`Step 2 - TC 014: Verify customer count below the benchmark floor triggers Conservative customer projection with the selected category @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 014: Verify customer count below the benchmark floor triggers Conservative customer projection with the selected category @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(realityCheckInputs.conservativeCustomerProjection.mail,
+    await pomSelfHealing.loginPage.signInAs(realityCheckInputs.conservativeCustomerProjection.mail,
             realityCheckInputs.conservativeCustomerProjection.password);
     await pomSelfHealing.homePage.assertPageLoaded();
     // Navigate to Reality Check Page

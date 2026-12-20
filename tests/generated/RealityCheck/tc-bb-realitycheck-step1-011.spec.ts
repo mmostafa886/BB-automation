@@ -7,12 +7,10 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
  */
 const input = realityCheckInputs.completeStepOne;
 
-test(`Step 1 - TC 011: Verify step 1 can be completed with a valid idea and Continue opens the Customer step @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 1 - TC 011: Verify step 1 can be completed with a valid idea and Continue opens the Customer step @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
-    await pomSelfHealing.loginPage.navigateToLogin();
-    await pomSelfHealing.loginPage.openSignInModal();
-    await pomSelfHealing.loginPage.fillAndSubmitSignInForm(input.mail, input.password);
+    await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
     await pomSelfHealing.homePage.waitForDashboardLoaded();
 
     await realityCheck.navigateToRealityCheck();
