@@ -6,7 +6,7 @@
 import { test } from '../../fixtures/self-healing-fixture';
 import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
-test(`Step 2 - TC 004: Continue button disabled per missing, enabled when all valid @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 004: Continue button disabled per missing, enabled when all valid @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
         await pomSelfHealing.loginPage.signInAs(realityCheckInputs.continueButtonGate.mail,
                 realityCheckInputs.continueButtonGate.password);

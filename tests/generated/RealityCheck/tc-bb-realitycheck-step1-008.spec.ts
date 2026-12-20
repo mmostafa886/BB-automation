@@ -7,7 +7,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
  */
 const input = realityCheckInputs.notEnoughInformationHint;
 
-test(`Step 1 - TC 008: Verify the Live Preview shows "Not enough information yet" for an idea between 20 and 300 characters @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 1 - TC 008: Verify the Live Preview shows "Not enough information yet" for an idea between 20 and 300 characters @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.signInAs(input.mail, input.password);

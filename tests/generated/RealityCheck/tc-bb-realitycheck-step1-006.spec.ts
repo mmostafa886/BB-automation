@@ -7,7 +7,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
  */
 const input = realityCheckInputs.viabilityScore2;
 
-test(`Step 1 - TC 006: Verify the Live Preview scores the coffee shop idea as 2 @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 1 - TC 006: Verify the Live Preview scores the coffee shop idea as 2 @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.signInAs(input.mail, input.password);

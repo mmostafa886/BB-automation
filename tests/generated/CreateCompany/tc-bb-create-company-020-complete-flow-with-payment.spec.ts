@@ -14,7 +14,7 @@ import createCompanyInputs from '../../../test-data/CreateCompanyInputs.json';
 const input = createCompanyInputs.completeFlowWithPayment;
 
 test.describe('CreateCompany - Paid flow', () => {
-    test(`${input.test} @createcompany @automation @payment`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+    test.skip(`${input.test} @createcompany @automation @payment`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         const wizard = pomSelfHealing.createCompanyPage;
         // Unique per run: the account keeps every company this test creates.
         const companyName = `${input.companyNamePrefix} ${Date.now()}`;

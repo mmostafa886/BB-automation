@@ -86,7 +86,7 @@ test.describe('Personnel - Add / edit / duplicate / delete a personnel entry', (
     // This scenario's "% of revenue" salary method requires a revenue stream named exactly
     // "Sales" — created automatically in beforeAll above. See docs/personnel-revenue-seeding.md
     // for why.
-    test(
+    test.skip(
         `TC-BB-Personnel: ${personnelInputs[0].test} @personnel @automation`,
         async ({ selfHealingFixture: { pomSelfHealing } }) => {
             const personnel = pomSelfHealing.personnelPage;

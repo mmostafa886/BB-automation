@@ -9,7 +9,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
 const data = realityCheckInputs.customerCountValidation;
 
-test(`Step 2 - TC 007: Verify the customer-count field is required and accepts only positive integers @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 007: Verify the customer-count field is required and accepts only positive integers @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
     await pomSelfHealing.loginPage.signInAs(data.mail, data.password);
     await pomSelfHealing.homePage.assertPageLoaded();

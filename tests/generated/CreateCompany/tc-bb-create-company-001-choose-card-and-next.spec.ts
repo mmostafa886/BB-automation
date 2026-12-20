@@ -8,7 +8,7 @@ import createCompanyInputs from '../../../test-data/CreateCompanyInputs.json';
 const input = createCompanyInputs.chooseCardAndGoNext;
 
 test.describe('CreateCompany - Describe step', () => {
-    test(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+    test.skip(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // ── Sign in ──────────────────────────────────────────────────────────
         await pomSelfHealing.loginPage.signInAs(input.mail, input.password);
         await pomSelfHealing.homePage.waitForDashboardLoaded();

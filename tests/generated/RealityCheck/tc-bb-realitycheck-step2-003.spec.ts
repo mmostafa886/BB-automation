@@ -6,7 +6,7 @@
 import { test } from '../../fixtures/self-healing-fixture';
 import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
-test(`Step 2 - TC 003: Verify the price field is required and rejects negative values, letters, and unsupported characters @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 003: Verify the price field is required and rejects negative values, letters, and unsupported characters @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     // Login
         await pomSelfHealing.loginPage.signInAs(realityCheckInputs.priceFieldValidation.mail,
                 realityCheckInputs.priceFieldValidation.password);

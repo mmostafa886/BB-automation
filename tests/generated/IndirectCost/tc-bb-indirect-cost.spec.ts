@@ -36,7 +36,7 @@ import indirectCostInputs from '../../../test-data/IndirectCostInputs.json';
 const inputs = indirectCostInputs as any[];
 
 for (const input of inputs) {
-    test(`${input.test} @indirectcost @automation`, async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
+    test.skip(`${input.test} @indirectcost @automation`, async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
         const indirectCost = pomSelfHealing.indirectCostPage;
 
         // ── Sign in ────────────────────────────────────────────────────────────

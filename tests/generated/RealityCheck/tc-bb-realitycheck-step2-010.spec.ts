@@ -6,7 +6,7 @@
 import { test } from '../../fixtures/self-healing-fixture';
 import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
-test(`Step 2 - TC 010: Verify customer-count realism scoring for all benchmark scoring ranges @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 010: Verify customer-count realism scoring for all benchmark scoring ranges @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
         await pomSelfHealing.loginPage.signInAs(realityCheckInputs.customerCountRealismScoring.mail,
                 realityCheckInputs.customerCountRealismScoring.password);

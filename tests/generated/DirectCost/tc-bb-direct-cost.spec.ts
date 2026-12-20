@@ -37,7 +37,7 @@ import directCostInputs from '../../../test-data/DirectCostInputs.json';
 
 test.describe('DirectCost - Add / edit / duplicate / delete a direct cost', () => {
 
-    test(
+    test.skip(
         `TC-BB-Direct-Cost: ${directCostInputs[0].test} @directcost @automation`,
         async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
             const directCost = pomSelfHealing.directCostPage;

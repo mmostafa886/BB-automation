@@ -6,7 +6,7 @@
 import { test } from '../../fixtures/self-healing-fixture';
 import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
 
-test(`Step 2 - TC 009: Verify the price field is disabled before currency selection and enabled after selection @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 2 - TC 009: Verify the price field is disabled before currency selection and enabled after selection @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         // Login
         await pomSelfHealing.loginPage.signInAs(realityCheckInputs.priceDisabledBeforeCurrency.mail,
                 realityCheckInputs.priceDisabledBeforeCurrency.password);

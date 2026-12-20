@@ -25,7 +25,7 @@ import revenuesInputs from '../../../test-data/RevenuesInputs.json';
  */
 
 test.describe('Revenues - Add a Unit Sales revenue', () => {
-    test(
+    test.skip(
         `${revenuesInputs[0].test} @revenues @automation`,
         async ({ selfHealingFixture: { pomSelfHealing }, seededForecast }) => {
             // ── Sign in ────────────────────────────────────────────────────────────

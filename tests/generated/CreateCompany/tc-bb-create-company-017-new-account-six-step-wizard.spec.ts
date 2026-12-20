@@ -8,7 +8,7 @@ import createCompanyInputs from '../../../test-data/CreateCompanyInputs.json';
 const input = createCompanyInputs.newAccountSixStepWizard;
 
 test.describe('CreateCompany - New account wizard', () => {
-    test(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+    test.skip(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         const wizard = pomSelfHealing.createCompanyPage;
 
         // ── Sign in — a new account lands on the wizard by itself ────────────

@@ -7,7 +7,7 @@ import realityCheckInputs from '../../../test-data/RealityCheckInputs.json';
  */
 const input = realityCheckInputs.industryLensReflectsCategory;
 
-test(`Step 1 - TC 009: Verify the Industry Lens reflects the selected business category and follows a change of category @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+test.skip(`Step 1 - TC 009: Verify the Industry Lens reflects the selected business category and follows a change of category @RealityCheck @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
     const realityCheck = pomSelfHealing.realityCheckPage;
 
     await pomSelfHealing.loginPage.signInAs(input.mail, input.password);

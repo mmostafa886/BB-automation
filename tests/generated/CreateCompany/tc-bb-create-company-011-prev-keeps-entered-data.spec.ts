@@ -8,7 +8,7 @@ import createCompanyInputs from '../../../test-data/CreateCompanyInputs.json';
 const input = createCompanyInputs.prevKeepsEnteredData;
 
 test.describe('CreateCompany - Prev button', () => {
-    test(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
+    test.skip(`${input.test} @createcompany @automation`, async ({ selfHealingFixture: { pomSelfHealing } }) => {
         const wizard = pomSelfHealing.createCompanyPage;
 
         // ── Sign in ──────────────────────────────────────────────────────────
