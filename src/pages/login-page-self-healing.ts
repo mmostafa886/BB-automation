@@ -19,6 +19,7 @@ import { AdvancedAssertionsHelper } from '../utils/advanced-assertions-helper';
  *   Phase 3 → AI healing via Playwright MCP (opt-in, requires aiProvider)
  */
 export class LoginPageSelfHealing extends SelfHealingPageBase {
+    readonly acceptCookiesButton:  SelfHealingLocator;
     readonly emailInput:           SelfHealingLocator;
     readonly passwordInput:        SelfHealingLocator;
     readonly signInSubmitButton:   SelfHealingLocator;
@@ -40,6 +41,7 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
 
         const logger = Logger.getLogger(`LoginPageSelfHealing-${testName}`);
 
+        this.acceptCookiesButton  = SelfHealingLocator.from(page, loginLocators.acceptCookiesButton,  logger, aiProvider);
         this.emailInput           = SelfHealingLocator.from(page, loginLocators.emailInput,           logger, aiProvider);
         this.passwordInput        = SelfHealingLocator.from(page, loginLocators.passwordInput,        logger, aiProvider);
         this.signInSubmitButton   = SelfHealingLocator.from(page, loginLocators.signInSubmitButton,   logger, aiProvider);
@@ -56,6 +58,19 @@ export class LoginPageSelfHealing extends SelfHealingPageBase {
     async navigateToLogin(): Promise<void> {
         await test.step('Navigate to BznsBuilder auth page', async () => {
             await this.actions.goto('/', 'Navigate to BznsBuilder — auto-redirects to /auth');
+            await this.acceptCookiesIfShown();
+        });
+    }
+
+    /** Click "Accept All" on the cookie banner; does nothing when the banner does not appear. */
+    async acceptCookiesIfShown(): Promise<void> {
+        await test.step('Accept all cookies', async () => {
+            // Raw probe: the banner is optional, so its absence must not trigger self-healing.
+            const banner = this.page.locator(loginLocators.acceptCookiesButton.selector);
+            const shown = await banner.waitFor({ state: 'visible', timeout: 10000 }).then(() => true, () => false);
+            if (!shown) return;
+            await this.actions.click(await this.acceptCookiesButton.get(), 'Click Accept All cookies');
+            await banner.waitFor({ state: 'hidden' });
         });
     }
 

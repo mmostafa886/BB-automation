@@ -1,8 +1,8 @@
 {
     "chooseCardAndGoNext": {
         "test": "TC-BB-Create-Company-001: Choose a describe card and move to the Company Stage step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOptions": [
             "I have a business idea",
             "I'm starting a business",
@@ -20,8 +20,8 @@
     },
     "nextDisabledWithoutCard": {
         "test": "TC-BB-Create-Company-002: Next stays disabled until a describe card is chosen",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOptions": [
             "I have a business idea",
             "I'm starting a business",
@@ -36,8 +36,8 @@
     },
     "chooseStageAndGoNext": {
         "test": "TC-BB-Create-Company-003: Choose a company stage and move to the Business Information step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -52,8 +52,8 @@
     },
     "stepCountNotAffectedByCompanyAndForecast": {
         "test": "TC-BB-Create-Company-005: Switching company or forecast during the wizard keeps its 8 steps",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -68,8 +68,8 @@
     },
     "confirmCompanySwitchWithData": {
         "test": "TC-BB-Create-Company-006: Confirming a switch to an existing company after entering data opens the Home page",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "startCompany": "test",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
@@ -81,8 +81,8 @@
     },
     "companySwitchWithoutData": {
         "test": "TC-BB-Create-Company-007: Switching to an existing company before entering any data opens the Home page directly",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "startCompany": "test",
         "describeOptions": [
             "I have a business idea",
@@ -99,9 +99,9 @@
     },
     "confirmForecastSwitchWithData": {
         "test": "TC-BB-Create-Company-008: Confirming a switch to an existing forecast after entering data opens the Forecast page",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
-        "company": "test",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
+        "company": "idea",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -112,9 +112,9 @@
     },
     "forecastSwitchWithoutData": {
         "test": "TC-BB-Create-Company-009: Switching to an existing forecast before entering any data opens the Forecast page directly",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
-        "company": "test",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
+        "company": "idea",
         "describeOptions": [
             "I have a business idea",
             "I'm starting a business",
@@ -130,8 +130,8 @@
     },
     "prevHiddenOnFirstStep": {
         "test": "TC-BB-Create-Company-010: Prev is not shown on the first step and appears from the second step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOptions": [
             "I have a business idea",
             "I'm starting a business",
@@ -149,8 +149,8 @@
     },
     "prevKeepsEnteredData": {
         "test": "TC-BB-Create-Company-011: Prev goes back one step at a time and keeps the data entered in each step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I'm running a business",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -165,8 +165,8 @@
     },
     "generateSuggestionsGatedByTypeOfBusiness": {
         "test": "TC-BB-Create-Company-012: Generate Suggestions is disabled while the type of business is empty and enabled once it is filled",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -177,8 +177,8 @@
     },
     "industryGatesNext": {
         "test": "TC-BB-Create-Company-013: Next stays disabled until an industry is selected on the Business Information step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -192,8 +192,8 @@
     },
     "companyNameGatesNext": {
         "test": "TC-BB-Create-Company-014: Next stays disabled until a company name is entered on the Company Details step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -209,8 +209,8 @@
     },
     "financialRequiredFieldsGateNext": {
         "test": "TC-BB-Create-Company-015: Every required field on the Financial step must be filled before reaching Funding",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -234,8 +234,8 @@
     },
     "monthlyDetailLimitedByDuration": {
         "test": "TC-BB-Create-Company-016: Monthly detail can equal the financial plan duration but never exceed it",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -301,7 +301,7 @@
     },
     "newAccountSixStepWizard": {
         "test": "TC-BB-Create-Company-017: A new account gets a 6-step wizard ending on Funding with a Start Free Trial button",
-        "mail": "jeweyo7880@dreameg.com",
+        "mail": "youstenawahba77+1@gmail.com",
         "password": "By@12345678",
         "describeOptions": [
             "I have a business idea",
@@ -337,8 +337,8 @@
     },
     "subscriptionPlansDisplayed": {
         "test": "TC-BB-Create-Company-018: The Subscription Details step lists the plans with monthly and annual pricing and features",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -410,8 +410,8 @@
     },
     "planSelectionEnablesNext": {
         "test": "TC-BB-Create-Company-019: Selecting a plan enables Next and opens the Payment Method step",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -446,8 +446,8 @@
     },
     "completeFlowWithPayment": {
         "test": "TC-BB-Create-Company-020: Completing the wizard and paying creates the company with the chosen package active",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",
@@ -479,8 +479,8 @@
     },
     "nextDisabledWithoutStage": {
         "test": "TC-BB-Create-Company-004: Next stays disabled until a company stage is chosen",
-        "mail": "automation-youstena@drmail.in",
-        "password": "12345678",
+        "mail": "youstenawahba77+2@gmail.com",
+        "password": "By@12345678",
         "describeOption": "I have a business idea",
         "stageStepNumber": 2,
         "stageStepTitle": "Company Stage",

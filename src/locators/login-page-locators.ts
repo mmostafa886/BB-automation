@@ -10,6 +10,16 @@ import type { LocatorDefinition } from '../utils/self-healing-locator';
  */
 export const loginLocators = {
 
+    acceptCookiesButton: {
+        // CookieYes banner; the tag excludes the second "Accept All" in its hidden preferences dialog
+        selector: 'button[data-cky-tag="accept-button"]',
+        metadata: {
+            role:        'button',
+            name:        'Accept All',
+            description: '"Accept All" button on the cookie consent banner',
+        },
+    },
+
 
     emailInput: {
         selector: 'input[data-automation-test="auto-input-email"]',
