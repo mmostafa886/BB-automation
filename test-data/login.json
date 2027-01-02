@@ -1,30 +1,30 @@
 {
   "validUser": {
-    "email": "7@gmail.com",
-    "password": "12345678"
+    "email": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678"
   },
   "invalidUser": {
     "email": "invalid@example.com",
     "password": "wrongpassword"
   },
   "caseSensitiveUser": {
-    "email": "SMOKE@drmail.in",
-    "password": "12345678@Bb"
+    "email": "YOUSTENAWAHBA77+2@GMAIL.COM",
+    "password": "By@12345678"
   },
   "leadingSpaceUser":{
-    "email":"  smoke@drmail.in",
-    "password":"12345678@Bb"
+    "email":"  youstenawahba77+2@gmail.com",
+    "password":"By@12345678"
   },
     "trailingSpaceUser":{
-    "email":"smoke@drmail.in  ",
-    "password":"12345678@Bb"
+    "email":"youstenawahba77+2@gmail.com  ",
+    "password":"By@12345678"
   },
   "passwordResetUser": {
     "email": "testautobb+reset@gmail.com"
   },
   "unactivatedUser": {
-    "email": "unactivated@getnada.com",
-    "password": "Test1234!",
+    "email": "youstenawahba77+inactive@gmail.com",
+    "password": "By@12345678",
     "firstName": "Test",
     "lastName": "Unactivated"
   },

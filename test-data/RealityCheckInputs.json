@@ -1,65 +1,65 @@
 {
   "minimumLengthMessage": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "Coffee shop",
     "score": "0",
     "hint": "Start with the business idea",
     "failedMessage": "The minimum-length validation did not behave as expected for a too-short idea"
   },
   "maximumLengthMessage": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A premium Egyptian specialty coffee roastery that sources single-origin arabica beans directly from smallholder farms, roasts them in small batches in Cairo, and sells them through an online subscription service as well as a flagship retail store with an in-house tasting bar and barista training academy for enthusiasts. A premium Egyptian specialty coffee roastery that sources single-origin arabica beans directly from smallholder farms, roasts them in small batches in Cairo, and sells them through an online subscription service as well as a flagship retail store with an in-house tasting bar and barista training academy for enthusiasts.",
     "score": "0",
     "hint": "Start with the business idea",
     "failedMessage": "The maximum-length validation did not behave as expected for a too-long idea"
   },
   "viabilityScore8": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "I will sell handmade organic skincare products through an online store for women in Cairo.",
     "score": "8",
     "failedMessage": "The Live Financial Preview did not score this business idea as 8"
   },
   "viabilityScore6": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "AI tutoring app for students in Cairo.",
     "score": "6",
     "failedMessage": "The Live Financial Preview did not score this business idea as 6"
   },
   "viabilityScore4": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "We sell handmade soap through our online store.",
     "score": "4",
     "failedMessage": "The Live Financial Preview did not score this business idea as 4"
   },
   "viabilityScore2": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "I want to open a coffee shop.",
     "score": "2",
     "failedMessage": "The Live Financial Preview did not score this business idea as 2"
   },
   "viabilityScore0": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "Lorem ipsum dolor sit amet cons.",
     "score": "0",
     "failedMessage": "The Live Financial Preview did not score this business idea as 0"
   },
   "notEnoughInformationHint": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "hint": "Not enough information yet",
     "failedMessage": "The Live Financial Preview did not show \"Not enough information yet\" for a valid idea"
   },
   "industryLensReflectsCategory": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "lensPlaceholder": "Pick a category to see industry context",
     "category": "Food & Beverage",
@@ -69,8 +69,8 @@
     "failedMessage": "The Industry Lens did not reflect the selected business category"
   },
   "countryDropdownOptions": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "countryPlaceholder": "Select Country",
     "countryCount": 42,
@@ -78,8 +78,8 @@
     "failedMessage": "The country drop-down did not list 42 countries with \"Other\" last and \"Select Country\" as its placeholder"
   },
   "completeStepOne": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A premium Egyptian coffee roastery selling single-origin beans online and through a flagship store in Cairo",
     "hint": "Not enough information yet",
     "category": "Food & Beverage",
@@ -89,8 +89,8 @@
     "failedMessage": "Step 1 of the Reality Check did not accept a valid idea"
   },
   "continueEnabledWhenAllSelected": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "category": "Food & Beverage",
     "country": "Egypt",
@@ -98,32 +98,32 @@
     "failedMessage": "Continue was not enabled after the idea, category, country and founder situation were all selected"
   },
   "continueDisabledWithoutCategory": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "country": "Egypt",
     "stage": "Testing an idea",
     "failedMessage": "Continue was enabled even though no business category was selected"
   },
   "continueDisabledWithoutCountry": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "category": "Food & Beverage",
     "stage": "Testing an idea",
     "failedMessage": "Continue was enabled even though no country was selected"
   },
   "continueDisabledWithoutStage": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "idea": "A subscription box delivering locally roasted coffee beans to homes in Cairo every month.",
     "category": "Food & Beverage",
     "country": "Egypt",
     "failedMessage": "Continue was enabled even though no founder situation was selected"
   },
   "monthlyRevenueRecalculates": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -163,8 +163,8 @@
     "ExpectedPrice": []
   },
   "decimalPriceRevenue": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -195,8 +195,8 @@
     "ExpectedPrice": []
   },
   "priceFieldValidation": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -228,8 +228,8 @@
     "expectedRevenueDisplay": []
   },
   "continueButtonGate": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -250,8 +250,8 @@
     "expectedRevenueDisplay": []
   },
   "customerTypeRequired": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -272,8 +272,8 @@
     "expectedRevenueDisplay": []
   },
   "currencySelection": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -295,8 +295,8 @@
     "expectedRevenueDisplay": []
   },
   "customerCountValidation": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -325,8 +325,8 @@
     "expectedRevenueDisplay": []
   },
   "otherCategoryGlobalBenchmark": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Other",
@@ -348,8 +348,8 @@
     ]
   },
   "priceDisabledBeforeCurrency": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -364,8 +364,8 @@
     "expectedRevenueDisplay": []
   },
   "customerCountRealismScoring": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -395,8 +395,8 @@
     ]
   },
   "placeholderInputsWarning": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -421,8 +421,8 @@
     "expectedRevenueDisplay": []
   },
   "volumeAboveTypicalRange": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -446,8 +446,8 @@
     "benchmarkCeiling": "250"
   },
   "b2bCustomerCountThresholds": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -469,8 +469,8 @@
     ]
   },
   "conservativeCustomerProjection": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -487,8 +487,8 @@
     "expectedRevenueDisplay": []
   },
   "clearRevenueAssumption": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",
@@ -512,8 +512,8 @@
     ]
   },
   "highestPriorityWarning": {
-    "mail": "automation-youstena@drmail.in",
-    "password": "12345678",
+    "mail": "youstenawahba77+2@gmail.com",
+    "password": "By@12345678",
     "businessIdea": "A premium Egyptian cotton bedding brand selling to expats, tourists, and boutique hotels online",
     "businessCategory": "Product / E-commerce",
     "country": "Egypt",

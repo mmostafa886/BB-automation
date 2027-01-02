@@ -26,7 +26,8 @@ export default defineConfig({
     // headless: !!process.env.CI,
     acceptDownloads: true,
     launchOptions: {
-      args: ['--start-maximized'],
+      // Headless ignores --start-maximized; without a size the app falls back to its narrow layout.
+      args: ['--start-maximized', '--window-size=1920,1080'],
       // downloadsPath: './test-results/downloads',
     },
 
